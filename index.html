@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>읽기 선별검사</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>초기 읽기 선별검사 (1~3학년)</h1>
+        <p id="statusText">검사 정보를 입력해 시작하세요.</p>
+        <div id="userBar" class="user-bar hidden">
+          <span id="currentUserText"></span>
+          <button id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <section id="authScreen" class="screen active">
+        <h2>검사자 로그인</h2>
+        <div class="card auth-grid">
+          <form id="loginForm" class="auth-form">
+            <h3>Login</h3>
+            <label>아이디 <input name="username" required /></label>
+            <label>비밀번호 <input name="password" type="password" required /></label>
+            <button type="submit" class="primary">로그인</button>
+          </form>
+          <form id="signupForm" class="auth-form">
+            <h3>Sign up</h3>
+            <label>이름 <input name="displayName" required /></label>
+            <label>아이디 <input name="username" required /></label>
+            <label>비밀번호 <input name="password" type="password" required /></label>
+            <button type="submit">계정 생성</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="homeScreen" class="screen">
+        <h2>기본 정보</h2>
+        <form id="childForm" class="card form-grid">
+          <label>아동명 <input name="childName" required /></label>
+          <label>나이(만) <input name="age" type="number" min="5" max="12" required /></label>
+          <label>
+            성별
+            <select name="gender" required>
+              <option value="">선택</option>
+              <option value="남">남</option>
+              <option value="여">여</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label>검사일 <input name="testDate" type="date" required /></label>
+          <label>검사자 <input name="examiner" id="examinerInput" required /></label>
+          <div class="full-row">
+            <button type="submit" class="primary">검사 시작</button>
+            <button type="button" id="openHistoryBtn">기록 보기</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="testScreen" class="screen">
+        <div class="card">
+          <div class="row between">
+            <strong id="sectionBadge">1A</strong>
+            <span id="progressText">1 / 49 (2%)</span>
+          </div>
+          <div class="progress-wrap" aria-label="검사 진행률">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <p id="practiceNotice" class="practice-notice hidden">이 문항은 연습입니다. 점수에 반영되지 않습니다.</p>
+          <h2 id="itemPrompt"></h2>
+          <p id="itemStimulus" class="stimulus hidden"></p>
+          <div id="optionsContainer" class="options"></div>
+          <div id="verbalContainer" class="hidden">
+            <label>아동 반응 기록(선택) <input id="verbalInput" /></label>
+          </div>
+          <div class="row wrap center-row">
+            <button id="playBtn" disabled>재생</button>
+          </div>
+          <div class="row wrap center-row">
+            <button id="sttStartBtn">음성인식 시작</button>
+            <button id="sttStopBtn" disabled>음성인식 중지</button>
+          </div>
+          <p id="sttStatus" class="stt-status">음성인식 대기</p>
+          <div class="row wrap center-row">
+            <button id="correctBtn" class="blind-score">PASS</button>
+            <button id="incorrectBtn" class="blind-score">REFER</button>
+          </div>
+          <div class="row wrap nav-row">
+            <button id="prevBtn">이전</button>
+            <button id="nextBtn" class="primary">다음</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <div class="card">
+          <h2>종합결과</h2>
+          <div id="summaryBlock" class="summary-block">
+            <p id="summaryScores" class="summary-scores"></p>
+            <div id="decisionCallout" class="decision-callout" role="status"></div>
+          </div>
+          <p id="recommendationText"></p>
+          <p id="goalsText"></p>
+          <div id="areaRateTable"></div>
+          <div class="row wrap">
+            <button id="toDetailBtn">결과 페이지 2</button>
+            <button id="saveSessionBtn" class="primary">결과 저장</button>
+            <button id="restartBtn">처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="detailScreen" class="screen">
+        <div class="card">
+          <h2>문항별 상세 (PASS · REFER)</h2>
+          <div id="detailTable"></div>
+          <div class="row wrap">
+            <button id="backSummaryBtn">요약으로</button>
+            <button id="openHistoryFromDetailBtn">이력 보기</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="historyScreen" class="screen">
+        <div class="card">
+          <h2>종단 추적</h2>
+          <div id="historyList"></div>
+          <canvas id="trendChart" width="320" height="180"></canvas>
+          <div class="row wrap">
+            <button id="closeHistoryBtn">닫기</button>
+            <button id="clearHistoryBtn">기록 삭제</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
